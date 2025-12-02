@@ -75,22 +75,18 @@
         <div class="box">
             <i class="fas fa-globe-asia"></i>
             <h2>Top Global Brands</h2>
-            <p>Official devices from leading manufacturers such as Apple, Samsung, Lenovo, Xiaomi, and more.</p>
         </div>
         <div class="box">
             <i class="fas fa-rocket"></i>
             <h2>Fast Delivery</h2>
-            <p>We ship orders daily with quick and reliable delivery across the entire country.</p>
         </div>
         <div class="box">
             <i class="fas fa-pen"></i>
             <h2>Warranty & Support</h2>
-            <p>All products come with warranty coverage and professional technical assistance.</p>
         </div>
         <div class="box">
             <i class="fas fa-phone"></i>
             <h2>Always Connected</h2>
-            <p>Contact us anytime — our specialists are ready to help with any questions or recommendations.</p>
         </div>
     </div>
 </div>
@@ -125,18 +121,59 @@
     </div>
 </div>
 
+<!-- Subscribe / Order Section -->
 <div class="subscribe-page">
-    <h2 data-aos="fade-left">Subscribe to our newsletter</h2>
-    <div class="sign" data-aos="fade-right">
-        <form action="#" method="post">
-            <input type="email"
-                   name="email"
-                   placeholder="Your email address"
-                   required>
-            <button type="submit">Sign in</button>
-        </form>
+  <div class="subscribe-card" data-aos="fade-up">
+    
+    <!-- LEFT SIDE (image + text) -->
+    <div class="subscribe-left">
+      <div class="subscribe-overlay">
+        <h2>Choose Your Product</h2>
+        <p>Fill the form and we’ll contact you with the best offer.</p>
+      </div>
     </div>
+
+    <div class="subscribe-right">
+      <h3>Order Form</h3>
+
+      <form id="orderForm" action="#" method="post">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" name="name" placeholder="Your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input id="email" type="email" name="email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel" name="number" placeholder="+1 234 567 890" required>
+        </div>
+
+        <div class="form-group">
+          <label for="product">Choose Product</label>
+          <select id="product" name="product" required>
+            <option value="" disabled selected>Select a product</option>
+            <option value="Laptop">Laptop</option>
+            <option value="Smartphone">Smartphone</option>
+            <option value="Headphones">Headphones</option>
+            <option value="Smartwatch">Smartwatch</option>
+          </select>
+        </div>
+
+        <div class="form-note">
+          By submitting, you agree to our <a href="#">Terms of Service</a>.
+        </div>
+
+        <button type="submit" class="subscribe-btn">Submit</button>
+      </form>
+    </div>
+
+  </div>
 </div>
+
 
 <div class="staytouch" data-aos="fade-up" data-aos-anchor-placement="top-center">
     <h2>Stay in Touch</h2>
@@ -165,6 +202,44 @@
 <script src="slick/slick.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="script.js"></script>
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyIj3guWYl16baV1HDD1AAZOBm3OvBLgB9t4CXsyA0_nlflJgIaGmtC4TXabbvSfeUxvA/exec";
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("orderForm");
+    const btn  = form.querySelector(".subscribe-btn");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const originalText = btn.textContent;
+      btn.textContent = "Sending...";
+      btn.disabled = true;
+
+      const formData = new FormData(form);
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",   // avoids CORS blocking
+        body: formData
+      })
+      .then(() => {
+        alert("Thank you! Your request has been submitted. Check your Google Sheet.");
+        form.reset();
+      })
+      .catch((err) => {
+        console.error(err);
+        alert("Request was sent, but the browser reported an error. Check the sheet.");
+      })
+      .finally(() => {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      });
+    });
+  });
+</script>
+
+
 
 </body>
 </html>

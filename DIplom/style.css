@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
@@ -96,7 +97,7 @@ body {
     align-items: center;
     text-align: center;
     color: #fff;
-    background-color: rgb(20, 21, 41);
+   background: linear-gradient(135deg, #12142b, #3a4ad8);
 }
 .main .lorem{
     font-size: 75px;
@@ -108,10 +109,11 @@ body {
     margin-top: 80px;
     font-size: 25px;
 }
-.main img{
-     max-width: 100%;
-     height: auto;
+ .phone{
+    max-width: 100%;
+    max-height: 247px;
     margin-top: 55px;
+    margin-bottom: 55px;
     
 
 }
@@ -168,6 +170,7 @@ body {
     justify-content: flex-start; 
     align-items: center;
     padding-top: 50px;
+    gap: 30px;
 
 }
 
@@ -214,17 +217,19 @@ body {
     text-align: center;
 }
 .icon-page .job{
-    width: 100%;
+    width: 60%;
+
     height: 200px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 20px;
     
 }
 .job h2{
     font-size: 50px;
-    font-weight: 100;
+    font-weight: 600;
  
 }
 .job p{
@@ -245,10 +250,12 @@ body {
     margin-right: 20px;
 }
 .box p{
+    width: 240px;
     opacity: .7;
     font-family: sans-serif;
     font-size: 14;
     margin-top: 13px;
+    text-align: justify;
 }
 .box h2{
     margin-top: 20px;
@@ -272,7 +279,7 @@ body {
 .slider {
     width: 100%;
     height: 70vh;
-    margin-top: 100px;
+    margin-top: 30px;
     display: flex !important;
     justify-content: center;
     align-items: center;
@@ -280,7 +287,7 @@ body {
 
 .slider div .slid {
     width: 250px;
-    height: 360px;
+    height: 410px;
     border: 1px solid rgb(84, 88, 84);
     margin: 0 30px;
     background: #fff;
@@ -310,6 +317,7 @@ body {
 .slider div p {
     text-align: center;
     margin-top: 5px;
+    width: 220px;
 }
 
 
@@ -320,9 +328,7 @@ body {
     justify-content: center;
     align-items: center;
 }
-/* .slider{
-    margin-left: 200px;
-} */
+
 .slider button{
     display: none;
 }
@@ -331,12 +337,14 @@ body {
     justify-content: center;
     align-items: center;
     width: 100%;
-    margin-top: 120px;
+    margin-top: 56px;
     font-size: 50px;
 }
 .slick-list{
+    height: 460px;
     padding-left: 20px;
     margin-left: 140px;
+    padding-top: 20px;
 }
 .slick-prev{
     opacity: 0;
@@ -344,47 +352,164 @@ body {
 .slick-next{
     opacity: 0;
 }
-.subscribe-page{
+.subscribe-page {
     width: 100%;
-    height: 180px;
+    padding: 40px 15px;
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
-    background: rgb(20, 21, 41);
+    background: linear-gradient(135deg, #12142b, #3a4ad8);
+}
+
+.subscribe-card {
+    max-width: 900px;
+    width: 100%;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    display: flex;
+    overflow: hidden;
+}
+
+.subscribe-left {
+    flex: 1;
+    background: linear-gradient(
+                rgba(99, 0, 165, 0.7),
+                rgba(99, 0, 165, 0.7)
+              ),
+              url("https://images.pexels.com/photos/799443/pexels-photo-799443.jpeg")
+              center/cover no-repeat;
+    position: relative;
+    min-height: 320px;
+}
+
+.subscribe-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     color: #fff;
 }
-.subscribe-page h2{
-    font-size: 45px;
-    font-weight: 300;
 
-}
-.subscribe-page .sign input{
-    width: 400px;   
-    height: 30px;
-    border-radius: 50px;
-    text-decoration:none;
-    padding: 10px;
-    border: rgb(255, 255, 255);
-    color: rgb(0, 0, 0);
-    background: rgb(255, 255, 255);
+.subscribe-overlay h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
 }
 
-.subscribe-page .sign button{
-    width: 100px;
-    height:30px ;
-    border-radius: 50px;
-    z-index: 1;
-    position: relative;
-    right: 20%;
-    border:rgb(0, 104, 200);
-    background-color: rgb(0, 104, 200);
-    color:#fff;
-    transition: all .5s ease-in-out;
+.subscribe-overlay p {
+    font-size: 14px;
+    margin-bottom: 18px;
+    opacity: 0.9;
 }
-.subscribe-page .sign button:hover{
-    background: #fff;
-    color: #000;
+
+.subscribe-overlay h3 {
+    font-size: 18px;
+    font-weight: 400;
 }
+
+.subscribe-overlay h3 span {
+    font-weight: 700;
+}
+
+/* RIGHT SIDE (form) */
+.subscribe-right {
+    flex: 1;
+    padding: 30px 35px;
+    background: #ffffff;
+}
+
+.subscribe-right h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+}
+
+.subscribe-right form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    color: #555;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-note {
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+}
+
+.form-note a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.form-note a:hover {
+    text-decoration: underline;
+}
+
+.subscribe-btn {
+    margin-top: 10px;
+    padding: 11px 0;
+    border-radius: 6px;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.subscribe-btn:hover {
+    background: #1d4ed8;
+}
+
+.subscribe-btn:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 768px) {
+    .subscribe-card {
+        flex-direction: column;
+    }
+
+    .subscribe-left {
+        min-height: 220px;
+    }
+
+    .subscribe-right {
+        padding: 20px 18px 25px;
+    }
+}
+
 .staytouch{
     width: 100%;
     height: 60vh;
@@ -439,7 +564,7 @@ body {
      flex-direction: column;
      align-items: center;
      justify-content: center;
-     background-color: rgb(20, 21, 41);
+     background: linear-gradient(135deg, #12142b, #3a4ad8);
      color: #fff;
  }
  footer .ret{
